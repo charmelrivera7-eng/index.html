@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter For You ✨</title>
+    <!-- Importing Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1f1c2c, #4a3b6c, #2d1f45);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+        }
+
+        /* Container for the envelope */
+        .envelope-container {
+            position: relative;
+            cursor: pointer;
+            width: 350px;
+            height: 230px;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.02);
+        }
+
+        /* Envelope Base (Back and Front Body) */
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #b19cd9; /* Soft Lavender Purple */
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        /* Envelope Flap (Top triangle) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 120px solid #7b52ab; /* Deep Purple Flap */
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 4;
+        }
+
+        /* Wax Seal Button */
+        .seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #4a154b; /* Dark Purple Seal */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 5;
+            transition: transform 0.3s ease;
+            border: 2px solid #b19cd9;
+        }
+
+        .seal:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        /* The Letter inside (Hidden inside the pocket initially) */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            width: 310px;
+            height: 190px;
+            background: #fffdf9;
+            padding: 25px 20px;
+            border-radius: 6px;
+            box-shadow: none; /* No shadow while hidden inside */
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), height 0.8s ease, box-shadow 0.8s ease;
+            z-index: 1; /* Hidden behind envelope base (z-index 2) */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0; /* Fully invisible until opened */
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #512b81;
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #4a4a4a;
+            margin-bottom: 15px;
+        }
+
+        .letter .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #3b145b;
+            text-align: right;
+        }
+
+        /* Open State Classes */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-container.open .seal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope-container.open .letter {
+            transform: translateX(-50%) translateY(-135px);
+            height: 270px;
+            z-index: 6; /* Pops above envelope pocket and flap */
+            opacity: 1; /* Fades into view as it slides out */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-container" id="envelopeCard" onclick="openLetter()">
+        <!-- Envelope Top Flap -->
+        <div class="envelope-flap"></div>
+        
+        <!-- Wax Seal -->
+        <div class="seal">💜</div>
+
+        <!-- The Letter Card (Concealed until open) -->
+        <div class="letter">
+            <h2>To my Klong Nikol,</h2>
+            <p>
+                Of all the things I have ever seen, you are my favorite. Thank you for making ordinary days feel magical and for loving me just as I am. I love you more than words can express.
+            </p>
+            <div class="signature">juno</div>
+        </div>
+
+        <!-- Envelope Body -->
+        <div class="envelope"></div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const container = document.getElementById('envelopeCard');
+            // Toggle open state on click
+            container.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
